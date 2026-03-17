@@ -1,0 +1,940 @@
+/* ============================================
+   CSS VARIABLES & RESET
+   ============================================ */
+:root {
+  --color-bg: #FFFFFF;
+  --color-bg-alt: #F7F7F7;
+  --color-bg-card: #FFFFFF;
+  --color-bg-card-hover: #F0F0F0;
+  --color-accent: #F57C20;
+  --color-accent-hover: #e06a10;
+  --color-text: #1a1a1a;
+  --color-text-secondary: #555555;
+  --color-text-muted: #999999;
+  --color-border: #E0E0E0;
+  --font-heading: 'Avenir', 'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-body: 'Avenir', 'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --nav-height: 72px;
+  --container-width: 1120px;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --transition: 0.3s ease;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-height);
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ctext x='2' y='16' font-size='16' font-family='monospace' fill='%231a1a1a'%3E%3E%3C/text%3E%3C/svg%3E") 4 10, auto;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a, button, .btn, .hotel-card, .nav-cta {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ctext x='2' y='16' font-size='16' font-family='monospace' fill='%23F57C20'%3E%3E%3C/text%3E%3C/svg%3E") 4 10, pointer;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+a:hover {
+  color: var(--color-accent-hover);
+}
+
+.container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 100px 0;
+}
+
+.text-muted {
+  color: var(--color-text-secondary);
+  font-size: 0.9em;
+}
+
+/* ============================================
+   SECTION HEADERS
+   ============================================ */
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-header h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.section-divider {
+  width: 60px;
+  height: 3px;
+  background: var(--color-accent);
+  margin: 0 auto 20px;
+  border-radius: 2px;
+}
+
+.section-subtitle {
+  color: var(--color-text-secondary);
+  font-size: 1.05rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.host-highlight {
+  color: var(--color-accent);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-top: 12px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+/* ============================================
+   NAVIGATION
+   ============================================ */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--nav-height);
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-100%);
+  transition: opacity var(--transition), transform var(--transition), background var(--transition), box-shadow var(--transition);
+}
+
+.navbar.scrolled {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+}
+
+.nav-container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo img {
+  height: 56px;
+  width: auto;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 32px;
+}
+
+.nav-links a {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  transition: color var(--transition);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--color-text);
+}
+
+.nav-cta {
+  background: var(--color-accent);
+  color: #FFFFFF !important;
+  padding: 10px 24px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.nav-cta:hover {
+  background: var(--color-accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(245, 124, 32, 0.3);
+}
+
+/* Hamburger */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.hamburger {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--color-text);
+  position: relative;
+  transition: background var(--transition);
+}
+
+.hamburger::before,
+.hamburger::after {
+  content: '';
+  position: absolute;
+  width: 24px;
+  height: 2px;
+  background: var(--color-text);
+  left: 0;
+  transition: transform var(--transition);
+}
+
+.hamburger::before { top: -7px; }
+.hamburger::after { top: 7px; }
+
+.nav-toggle.active .hamburger {
+  background: transparent;
+}
+
+.nav-toggle.active .hamburger::before {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.nav-toggle.active .hamburger::after {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  z-index: 0;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 24px;
+  color: #FFFFFF;
+}
+
+.hero-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 16px;
+  letter-spacing: -0.01em;
+  color: #FFFFFF;
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 48px;
+  font-weight: 300;
+}
+
+/* Countdown */
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.countdown-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 80px;
+}
+
+.countdown-value {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  color: var(--color-accent);
+  line-height: 1;
+}
+
+.countdown-label {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 8px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 14px 36px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  border: none;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.btn-primary {
+  background: var(--color-accent);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background: var(--color-accent-hover);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(245, 124, 32, 0.35);
+}
+
+.btn-large {
+  padding: 18px 48px;
+  font-size: 1.05rem;
+}
+
+/* ============================================
+   ABOUT SECTION
+   ============================================ */
+.about {
+  background: var(--color-bg-alt);
+}
+
+.about-text {
+  max-width: 760px;
+  margin: 0 auto 60px;
+  text-align: center;
+}
+
+.about-text p {
+  color: var(--color-text-secondary);
+  margin-bottom: 16px;
+  font-size: 1.05rem;
+}
+
+.about-text strong {
+  color: var(--color-text);
+}
+
+.info-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.info-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 36px 24px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.info-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(245, 124, 32, 0.3);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.info-card-icon {
+  color: var(--color-accent);
+  margin-bottom: 16px;
+}
+
+.info-card h3 {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+.info-card p {
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+}
+
+/* ============================================
+   SCHEDULE SECTION
+   ============================================ */
+.schedule-day {
+  margin-bottom: 48px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.schedule-day-title {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  margin-bottom: 32px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-accent);
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 150px 20px 1fr;
+  gap: 0 16px;
+  align-items: start;
+  min-height: 60px;
+}
+
+.timeline-time {
+  text-align: right;
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding-top: 2px;
+  white-space: nowrap;
+}
+
+.timeline-dot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 5px;
+}
+
+/* The circle */
+.timeline-dot::before {
+  content: '';
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--color-bg);
+  border: 2px solid var(--color-accent);
+  flex-shrink: 0;
+}
+
+/* The connecting line */
+.timeline-dot::after {
+  content: '';
+  width: 1px;
+  flex: 1;
+  background: var(--color-border);
+  margin-top: 4px;
+}
+
+/* Hide line on last item */
+.timeline-item:last-child .timeline-dot::after {
+  display: none;
+}
+
+.timeline-content {
+  padding-bottom: 24px;
+}
+
+.timeline-content h4 {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+
+.timeline-content p {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+}
+
+.venue-tbd {
+  color: var(--color-text-muted) !important;
+}
+
+/* Map */
+.map-container {
+  margin-top: 60px;
+}
+
+.map-container h3 {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.map-image {
+  width: 100%;
+  height: 400px;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.map-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Easter egg - placeholder, actual styles after carousel */
+
+/* ============================================
+   PHOTOWALL SECTION
+   ============================================ */
+.photowall {
+  background: var(--color-bg-alt);
+  overflow: hidden;
+}
+
+.photowall-carousel {
+  margin-top: 20px;
+}
+
+.carousel-row {
+  overflow: hidden;
+  padding: 8px 0;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+}
+
+.carousel-row-left .carousel-track {
+  animation: scrollLeft 40s linear infinite;
+}
+
+.carousel-row-right .carousel-track {
+  animation: scrollRight 40s linear infinite;
+}
+
+@keyframes scrollLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes scrollRight {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.carousel-image {
+  flex-shrink: 0;
+  width: 280px;
+  height: 200px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  transition: transform var(--transition);
+}
+
+.carousel-image:hover {
+  transform: scale(1.05);
+}
+
+.carousel-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Easter egg */
+.carousel-image.pls-fix-card {
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel-image.pls-fix-card span {
+  font-family: 'Avenir', 'Avenir Next', sans-serif;
+  font-size: 0.95rem;
+  color: #1a1a1a;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Placeholder images */
+.placeholder-image {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+/* ============================================
+   ACCOMMODATION SECTION
+   ============================================ */
+.hotel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.hotel-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--color-text);
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+  display: block;
+}
+
+.hotel-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(245, 124, 32, 0.3);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+  color: var(--color-text);
+}
+
+.hotel-image {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+
+.hotel-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition);
+}
+
+.hotel-card:hover .hotel-image img {
+  transform: scale(1.05);
+}
+
+.hotel-info {
+  padding: 20px 24px;
+}
+
+.hotel-info h3 {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+}
+
+.hotel-address {
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+}
+
+.hotel-price {
+  color: var(--color-accent);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.price-note {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+/* ============================================
+   GOOD TO KNOW SECTION
+   ============================================ */
+.good-to-know {
+  background: var(--color-bg-alt);
+}
+
+.good-to-know-text {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.good-to-know-text p {
+  color: var(--color-text-secondary);
+  font-size: 1.05rem;
+  margin-bottom: 16px;
+  line-height: 1.7;
+}
+
+.good-to-know-text strong {
+  color: var(--color-text);
+}
+
+.good-to-know-text a {
+  color: var(--color-accent);
+}
+
+/* ============================================
+   RSVP SECTION
+   ============================================ */
+.rsvp-section {
+  background: linear-gradient(135deg, rgba(245, 124, 32, 0.06) 0%, var(--color-bg-alt) 50%, rgba(245, 124, 32, 0.04) 100%);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.rsvp-content {
+  text-align: center;
+  padding: 40px 0;
+}
+
+.rsvp-content h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  margin-bottom: 16px;
+}
+
+.rsvp-content p {
+  color: var(--color-text-secondary);
+  font-size: 1.1rem;
+  margin-bottom: 32px;
+}
+
+.rsvp-content strong {
+  color: var(--color-text);
+}
+
+/* ============================================
+   CONTACT SECTION
+   ============================================ */
+.contact {
+  padding: 48px 0;
+}
+
+.contact-content {
+  text-align: center;
+}
+
+.contact-content p {
+  color: var(--color-text-secondary);
+  font-size: 1.05rem;
+}
+
+.contact-content a {
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer {
+  background: var(--color-bg-alt);
+  border-top: 1px solid var(--color-border);
+  padding: 48px 0;
+  text-align: center;
+}
+
+.footer-logo {
+  height: 36px;
+  width: auto;
+  margin: 0 auto 16px;
+  opacity: 0.7;
+}
+
+.footer p {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  margin-bottom: 16px;
+}
+
+.footer-social a {
+  color: var(--color-text-secondary);
+  transition: color var(--transition);
+}
+
+.footer-social a:hover {
+  color: var(--color-accent);
+}
+
+/* ============================================
+   SCROLL ANIMATIONS
+   ============================================ */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.animate-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+  .section {
+    padding: 72px 0;
+  }
+
+  /* Mobile nav */
+  .nav-toggle {
+    display: block;
+    z-index: 1001;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 280px;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    flex-direction: column;
+    padding: 100px 32px 32px;
+    gap: 0;
+    transition: right var(--transition);
+    z-index: 999;
+  }
+
+  .nav-links.open {
+    right: 0;
+  }
+
+  .nav-links a {
+    font-size: 1.1rem;
+    padding: 16px 0;
+    display: block;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .nav-cta {
+    display: none;
+  }
+
+  /* Hero */
+  .countdown {
+    gap: 16px;
+  }
+
+  .countdown-item {
+    min-width: 60px;
+  }
+
+  /* Info cards */
+  .info-cards {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  /* Timeline mobile */
+  .timeline-item {
+    grid-template-columns: 20px 1fr;
+    gap: 0 12px;
+  }
+
+  .timeline-time {
+    grid-column: 2;
+    text-align: left;
+    font-size: 0.85rem;
+    color: var(--color-accent);
+    padding-top: 0;
+    padding-bottom: 2px;
+  }
+
+  .timeline-dot {
+    grid-column: 1;
+    grid-row: 1 / 3;
+  }
+
+  /* Hotel grid */
+  .hotel-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Carousel */
+  .carousel-image {
+    width: 220px;
+    height: 160px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .countdown {
+    gap: 12px;
+  }
+
+  .countdown-value {
+    font-size: 1.8rem;
+  }
+
+  .btn-large {
+    padding: 14px 32px;
+    font-size: 0.95rem;
+  }
+}
